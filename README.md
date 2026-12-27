@@ -1,67 +1,29 @@
 # Typst CV Template
 
-A clean, modern CV/resume template created with [Typst](https://typst.app/).
+A clean CV template built with [Typst](https://typst.app/).
 
-## Files
+<img src="docs/preview.png" alt="First page of the sample CV: header with contact icons, numbered section heading and three job entries" width="600">
 
-- `template.typ`: Contains all the styling and layout functions
-- `cv-showcase.typ`: A demo/showcase version with dummy data that can be published or shared
-- `cv-personal.typ`: Your personal CV (kept in sync with a copy in the parent directory)
-- `.github/workflows/compile-typst.yml`: GitHub Actions workflow to compile and deploy PDFs
+<sub>Sample data. Full version: [cv-showcase.pdf](cv-showcase.pdf)</sub>
 
 ## Features
 
-- Clean, modern design
-- Responsive layout
-- Customizable sections
-- Skills categorization with a two-column layout
-- FontAwesome icons for contact information
-- Support for multiple languages
-- Automatic compilation via GitHub Actions
+- Two-column entries: dates and location on the left, details on the right
+- Automatically numbered section headings
+- Contact line with Font Awesome icons
+- Skills as a full-width list or grouped by category
+- Colors, fonts and spacing in one `defaultTheme` dictionary
 
 ## Usage
 
-1. Install Typst: https://github.com/typst/typst
-2. Clone this repository
-3. Edit `cv-showcase.typ` with your information or create a new file
-4. Compile with:
+Install [Typst](https://github.com/typst/typst) and the fonts [IBM Plex Sans](https://github.com/IBM/plex) and [Font Awesome Free](https://fontawesome.com/download) (desktop version), then:
 
 ```bash
-typst compile cv-showcase.typ
-```
-
-Or use the watch mode for live preview:
-
-```bash
+git clone https://github.com/mathiswi/typst-resume.git
+cd typst-resume
 typst watch cv-showcase.typ
 ```
 
-## GitHub Actions Workflow
+Edit `cv-showcase.typ`, or copy it to `cv-personal.typ`, which is ignored by git. Layout and styling live in `template.typ`.
 
-This repository includes a GitHub Actions workflow that:
-
-1. Automatically compiles the showcase CV when changes are pushed to main
-2. Uploads the compiled PDF as a workflow artifact
-3. Deploys the PDF to GitHub Pages (enabling online viewing)
-
-The workflow only compiles the showcase version (`cv-showcase.typ`), not the personal CV, ensuring your private information isn't published.
-
-## Customization
-
-The template is highly customizable. You can modify:
-
-- Colors
-- Fonts and sizes
-- Spacing
-- Layout structure
-
-Edit the `defaultTheme` in `template.typ` to customize the appearance.
-
-## License
-
-MIT
-
-## Credits
-
-Created by Mathis Witte
-
+A GitHub Actions workflow compiles the sample CV when a `.typ` file changes and uploads the PDF as an artifact.
